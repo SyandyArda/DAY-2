@@ -5,87 +5,120 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather Data</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
-:root {
-    --primary-color: #007bff;
-    --secondary-color: #0056b3;
-    --background-gradient: linear-gradient(135deg, #72EDF2 0%, #5151E5 100%);
-    --card-background: rgba(255, 255, 255, 0.9);
-    --text-color: #333;
-    --shadow-color: rgba(0, 0, 0, 0.15);
-}
-body {
-    font-family: 'Poppins', sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background: var(--background-gradient);
-    margin: 0;
-    padding: 1rem;
-}
-.container {
-    background-color: var(--card-background);
-    padding: 2.5rem;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px var(--shadow-color);
-    width: 100%;
-    max-width: 450px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    transition: transform 0.3s ease;
-}
-.container:hover {
-    transform: translateY(-5px);
-}
-h1 {
-    text-align: center;
-    color: var(--text-color);
-    margin-bottom: 2rem;
-    font-weight: 600;
-}
-input[type="text"] {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    box-sizing: border-box;
-}
-input[type="text"]:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
-}
-button {
-    width: 100%;
-    padding: 0.85rem;
-    border: none;
-    border-radius: 8px;
-    background-color: var(--primary-color);
-    color: white;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-}
-button:hover {
-    background-color: var(--secondary-color);
-    transform: scale(1.02);
-}
-button:active {
-    transform: scale(0.98);
-}
-.weather-info p {
-    background-color: #e9ecef;
-    padding: 0.8rem;
-    border-radius: 6px;
-    margin: 0.6rem 0;
-    border-left: 4px solid var(--primary-color);
-}
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #0056b3;
+            --background-gradient: linear-gradient(135deg, #72EDF2 0%, #5151E5 100%);
+            --card-background: rgba(255, 255, 255, 0.9);
+            --text-color: #333;
+            --shadow-color: rgba(0, 0, 0, 0.15);
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--background-gradient);
+            margin: 0;
+            padding: 1rem;
+        }
+        .container {
+            background-color: var(--card-background);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        h1 {
+            text-align: center;
+            color: var(--text-color);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        .input-group {
+             margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 400;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+        }
+        button {
+            width: 100%;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        button:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.02);
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        .weather-info {
+            margin-top: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .weather-info.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .weather-info p {
+            background-color: #e9ecef;
+            padding: 0.8rem;
+            border-radius: 6px;
+            margin: 0.6rem 0;
+            border-left: 4px solid var(--primary-color);
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto 0;
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
     </style>
 </head>
 <body>
@@ -94,47 +127,61 @@ button:active {
         <h1>Weather Information</h1>
         <div class="input-group">
             <label for="locationInput">Lokasi:</label>
-            <input type="text" id="locationInput" placeholder="Enter a location">
+            <input type="text" id="locationInput" placeholder="Contoh: Yogyakarta">
         </div>
         <button onclick="getWeather()">Get Weather</button>
+        
+        <div class="loader" id="loader"></div>
         <div class="weather-info" id="weatherInfo">
             </div>
     </div>
 
     <script>
-        async function getWeather() {
-            const apiKey = '8c7283299e5541dabf763935250810'; // Ganti dengan API key Anda
-            const location = document.getElementById('locationInput').value;
-            const weatherInfoDiv = document.getElementById('weatherInfo');
+    async function getWeather() {
+        const apiKey = '8c7283299e5541dabf763935250810'; // Ganti dengan API key Anda
+        const location = document.getElementById('locationInput').value;
+        const weatherInfoDiv = document.getElementById('weatherInfo');
+        const loader = document.getElementById('loader');
 
-            if (!location) {
-                weatherInfoDiv.innerHTML = '<p>Silakan masukkan lokasi.</p>';
-                return;
-            }
+        // Kosongkan hasil sebelumnya dan tampilkan loader
+        weatherInfoDiv.innerHTML = '';
+        weatherInfoDiv.classList.remove('visible');
+        loader.style.display = 'block';
 
-            const apiUrl = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=no`;
-
-            try {
-                const response = await fetch(apiUrl);
-                if (!response.ok) {
-                    throw new Error('Lokasi tidak ditemukan.');
-                }
-                const data = await response.json();
-
-                const weatherHTML = `
-                    <p><strong>Negara:</strong> ${data.location.country}</p>
-                    <p><strong>Provinsi:</strong> ${data.location.region}</p>
-                    <p><strong>Kota/Kecamatan:</strong> ${data.location.name}</p>
-                    <p><strong>Suhu:</strong> ${data.current.temp_c}°C</p>
-                    <p><strong>Longitude:</strong> ${data.location.lon}</p>
-                    <p><strong>Latitude:</strong> ${data.location.lat}</p>
-                `;
-                weatherInfoDiv.innerHTML = weatherHTML;
-
-            } catch (error) {
-                weatherInfoDiv.innerHTML = `<p>Error: ${error.message}</p>`;
-            }
+        if (!location) {
+            weatherInfoDiv.innerHTML = '<p style="color: red; border-left-color: red;">Silakan masukkan lokasi.</p>';
+            weatherInfoDiv.classList.add('visible');
+            loader.style.display = 'none'; // Sembunyikan loader
+            return;
         }
+
+        const apiUrl = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=no`;
+
+        try {
+            const response = await fetch(apiUrl);
+            if (!response.ok) {
+                throw new Error('Lokasi tidak ditemukan.');
+            }
+            const data = await response.json();
+
+            const weatherHTML = `
+                <p><strong>Negara:</strong> ${data.location.country}</p>
+                <p><strong>Provinsi:</strong> ${data.location.region}</p>
+                <p><strong>Kota/Kecamatan:</strong> ${data.location.name}</p>
+                <p><strong>Suhu:</strong> ${data.current.temp_c}°C</p>
+                <p><strong>Longitude:</strong> ${data.location.lon}</p>
+                <p><strong>Latitude:</strong> ${data.location.lat}</p>
+            `;
+            weatherInfoDiv.innerHTML = weatherHTML;
+
+        } catch (error) {
+            weatherInfoDiv.innerHTML = `<p style="color: red; border-left-color: red;">Error: ${error.message}</p>`;
+        } finally {
+            // Sembunyikan loader dan tampilkan hasilnya dengan animasi
+            loader.style.display = 'none';
+            weatherInfoDiv.classList.add('visible');
+        }
+    }
     </script>
-    </body>
+</body>
 </html>
