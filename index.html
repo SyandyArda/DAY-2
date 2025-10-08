@@ -18,5 +18,40 @@
             </div>
     </div>
 
+    <script>
+        async function getWeather() {
+            const apiKey = '8c7283299e5541dabf763935250810'; // Ganti dengan API key Anda
+            const location = document.getElementById('locationInput').value;
+            const weatherInfoDiv = document.getElementById('weatherInfo');
+
+            if (!location) {
+                weatherInfoDiv.innerHTML = '<p>Silakan masukkan lokasi.</p>';
+                return;
+            }
+
+            const apiUrl = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=no`;
+
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) {
+                    throw new Error('Lokasi tidak ditemukan.');
+                }
+                const data = await response.json();
+
+                const weatherHTML = `
+                    <p><strong>Negara:</strong> ${data.location.country}</p>
+                    <p><strong>Provinsi:</strong> ${data.location.region}</p>
+                    <p><strong>Kota/Kecamatan:</strong> ${data.location.name}</p>
+                    <p><strong>Suhu:</strong> ${data.current.temp_c}°C</p>
+                    <p><strong>Longitude:</strong> ${data.location.lon}</p>
+                    <p><strong>Latitude:</strong> ${data.location.lat}</p>
+                `;
+                weatherInfoDiv.innerHTML = weatherHTML;
+
+            } catch (error) {
+                weatherInfoDiv.innerHTML = `<p>Error: ${error.message}</p>`;
+            }
+        }
+    </script>
     </body>
 </html>
